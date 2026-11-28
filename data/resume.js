@@ -121,7 +121,7 @@ window.CK_DATA["data/resume.json"] = {
       "issuer": "Human Factors International",
       "detail": "2026",
       "url": "https://hfiinstitute.com/in/verify?credential=f1af9cd0-8db1-459e-9aa7-8fe6aca3d23e",
-      "image": "/assets/uploads/image-chandan-kumar-cua-course-completion-cert-q9md4.jpg"
+      "image": "/assets/uploads/image-f1af9cd0-8db1-459e-9aa7-8fe6aca3d23e-gd1ki.jpg"
     },
     {
       "name": "AI for Designers",
