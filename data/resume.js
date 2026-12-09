@@ -1,7 +1,7 @@
 window.CK_DATA = window.CK_DATA || {};
 window.CK_DATA["data/resume.json"] = {
   "name": "Chandan Kumar",
-  "title": "Principal UI/UX & Product Designer | AI-Powered Enterprise & Frontend Experiences",
+  "title": "Principal UI/UX & Product Designer | AI-Powered Enterprise & Frontend Development ",
   "location": "Delhi, India",
   "status": "Immediate joiner · Open to relocate",
   "email": "chandanmodi1310@gmail.com",
