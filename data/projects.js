@@ -7,17 +7,14 @@ window.CK_DATA["data/projects.json"] = [
     "featured": false,
     "client": "",
     "category": "",
-    "domain": "",
+    "domain": "E-commerce, AI",
     "year": "2026",
     "date": "2026-12-11",
     "role": "CX Designer",
     "tools": [
       "Figma"
     ],
-    "tags": [
-      "Ecommerce",
-      "AI"
-    ],
+    "tags": [],
     "summary": "",
     "cover": "/assets/uploads/untitled-q2u5x-cover-7ecjp.jpg",
     "bg": "",
