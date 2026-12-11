@@ -653,7 +653,10 @@ window.CK_DATA["data/projects.json"] = [
     "tools": [
       "Figma"
     ],
-    "tags": [],
+    "tags": [
+      "E-commerce",
+      "AI"
+    ],
     "summary": "",
     "cover": "/assets/uploads/untitled-q2u5x-cover-7ecjp.jpg",
     "bg": "",
