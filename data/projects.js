@@ -141,7 +141,7 @@ window.CK_DATA["data/projects.json"] = [
     "title": "Clarion View - Centauri",
     "status": "published",
     "featured": false,
-    "client": "Innova Solutions Pvt Ltd",
+    "client": "",
     "category": "",
     "domain": "Healthcare",
     "year": "2026",
@@ -154,7 +154,9 @@ window.CK_DATA["data/projects.json"] = [
       "Google Stich",
       "Chat GPT"
     ],
-    "tags": [],
+    "tags": [
+      "Healthcare"
+    ],
     "summary": "",
     "cover": "/assets/uploads/clarion-view-centauri-cover-hcgyl.jpg",
     "bg": "",
