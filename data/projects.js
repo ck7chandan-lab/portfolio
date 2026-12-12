@@ -1,6 +1,34 @@
 window.CK_DATA = window.CK_DATA || {};
 window.CK_DATA["data/projects.json"] = [
   {
+    "slug": "ies-healthcare",
+    "title": "IES Healthcare",
+    "status": "draft",
+    "featured": false,
+    "client": "",
+    "category": "",
+    "domain": "Healthcare",
+    "year": "2026",
+    "date": "2026-12-12",
+    "role": "",
+    "tools": [],
+    "tags": [
+      "Healthcare"
+    ],
+    "summary": "",
+    "cover": "/assets/uploads/untitled-mltfd-cover-pdr3i.jpg",
+    "bg": "",
+    "modules": [
+      {
+        "type": "image",
+        "image": "/assets/uploads/untitled-mltfd-9-pbdjb.png",
+        "caption": "",
+        "width": "full"
+      }
+    ],
+    "link": ""
+  },
+  {
     "slug": "aqualogica-ux-case-study",
     "title": "Aqualogica UX Case Study",
     "status": "published",
