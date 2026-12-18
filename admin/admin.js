@@ -1305,9 +1305,10 @@
   function resumeHTML(r) {
     var out = "<h2>" + esc(r.name) + "</h2>";
     if (r.title) out += '<p class="t">' + esc(r.title) + "</p>";
-    out += '<p class="c">' + [r.location, r.email, r.phone, r.linkedin && r.linkedin.replace(/^https?:\/\/(www\.)?/, "")].filter(Boolean).map(esc).join(" | ") + "</p>";
-    var sub = [r.status, r.credential].filter(Boolean);
-    if (sub.length) out += '<p class="c">' + sub.map(esc).join(" | ") + "</p>";
+    var meta = [r.location].concat(String(r.status || "").split(/\s*[·|]\s*/)).map(function (x) { return String(x || "").trim(); }).filter(Boolean);
+    if (meta.length) out += '<p class="c">' + meta.map(esc).join(" | ") + "</p>";
+    out += '<p class="c">' + [r.email, r.phone, r.website && "Portfolio", r.linkedin && "LinkedIn"].filter(Boolean).map(esc).join(" | ") + "</p>";
+    if (r.credential) out += '<p class="c"><span style="background:#111;color:#fff;padding:1px 6px;font-weight:600">' + esc(r.credential) + "</span></p>";
     var sec = function (t, b) { if (b) out += "<h3>" + esc(t) + "</h3>" + b; };
     sec("Profile summary", (r.summary || "").split(/\n{2,}/).filter(Boolean).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join(""));
     sec("Core expertise", r.skillGroups.length ? "<ul>" + r.skillGroups.map(function (g) { return "<li><b>" + esc(g.name) + "</b> – " + esc(g.items) + "</li>"; }).join("") + "</ul>" : "");

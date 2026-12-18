@@ -1,14 +1,14 @@
 window.CK_DATA = window.CK_DATA || {};
 window.CK_DATA["data/resume.json"] = {
   "name": "Chandan Kumar",
-  "title": "Principal UI/UX & Product Designer | AI-Powered Enterprise & Frontend Development ",
+  "title": "Principal Product & UI/UX Designer | AI-Native Designer",
   "location": "Delhi, India",
-  "status": "Immediate joiner · Open to relocate",
+  "status": "Immediate Joiner | Open to relocate",
   "email": "chandanmodi1310@gmail.com",
   "phone": "+91 9911253340",
   "website": "https://ck7chandan-lab.github.io/portfolio",
   "linkedin": "https://www.linkedin.com/in/chandan-kumar-uxdesigner",
-  "credential": "HFI – Certified Usability Analyst (CUA™)",
+  "credential": "HFI - Certified Usability Architect (CUA™)",
   "summary": "Principal UX and Product Designer with 9+ years of end-to-end design experience, leading product design for AI-powered enterprise SaaS, healthcare, fintech, HRMS, travel, BFSI, FMCG, edtech, job-tech and e-commerce platforms.\n\nI've worked across enterprises (Dubai Police, Pactera, GAL), healthcare products (Centauri AI Platform, Clinithink, IES) and high-growth consumer brands (Mamaearth, Aqualogica). I partner with Product, Engineering and business stakeholders to turn complex workflows into measurable business outcomes, and I mentor design teams. Open to relocating.",
   "skillGroups": [
     {

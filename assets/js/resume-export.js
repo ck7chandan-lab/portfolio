@@ -24,10 +24,21 @@
   function clean(s) { return String(s == null ? "" : s).trim(); }
   function paras(s) { return clean(s).split(/\n{2,}/).map(clean).filter(Boolean); }
   function dates(x) { return [clean(x.start), clean(x.end)].filter(Boolean).join(" – "); }
-  function contactLine(r) {
-    return [r.location, r.email, r.phone, r.website, r.linkedin && r.linkedin.replace(/^https?:\/\/(www\.)?/, "")]
-      .map(clean).filter(Boolean).join("  |  ");
+  // Contact line pieces; LinkedIn and the portfolio show as short clickable labels.
+  function contactParts(r) {
+    var url = function (u) { u = clean(u); return u && !/^https?:\/\//i.test(u) ? "https://" + u : u; };
+    return [
+      { text: clean(r.email), link: clean(r.email) ? "mailto:" + clean(r.email) : "", dark: true },
+      { text: clean(r.phone) },
+      { text: clean(r.website) ? "Portfolio" : "", link: url(r.website) },
+      { text: clean(r.linkedin) ? "LinkedIn" : "", link: url(r.linkedin) }
+    ].filter(function (p) { return p.text; });
   }
+  // "Delhi, India | Immediate Joiner | Open to relocate"
+  function metaLine(r) {
+    return [clean(r.location)].concat(clean(r.status).split(/\s*[·|]\s*/)).map(clean).filter(Boolean).join("  |  ");
+  }
+  function contactLine(r) { return contactParts(r).map(function (p) { return p.text; }).join("  |  "); }
   function fileName(r, ext) {
     return (clean(r.fileName) || (clean(r.name) || "Resume").replace(/\s+/g, "_") + "_Resume") + "." + ext;
   }
@@ -47,9 +58,16 @@
     };
     c.push({ text: clean(r.name), style: "name" });
     if (clean(r.title)) c.push({ text: clean(r.title), style: "title" });
-    if (contactLine(r)) c.push({ text: contactLine(r), style: "contact" });
-    var sub = [clean(r.status), clean(r.credential)].filter(Boolean).join("  |  ");
-    if (sub) c.push({ text: sub, style: "contact", margin: [0, 1, 0, 0] });
+    if (contactLine(r)) {
+      var parts = [];
+      contactParts(r).forEach(function (p, i) {
+        if (i) parts.push("  |  ");
+        parts.push(p.link ? { text: p.text, link: p.link, color: p.dark ? NAVY : "#2B66B8" } : p.text);
+      });
+      if (metaLine(r)) c.push({ text: metaLine(r), style: "contact", margin: [0, 0, 0, 2] });
+      c.push({ text: parts, style: "contact" });
+    } else if (metaLine(r)) c.push({ text: metaLine(r), style: "contact" });
+    if (clean(r.credential)) c.push({ text: " " + clean(r.credential) + " ", style: "contact", color: "#FFFFFF", background: "#111111", bold: true, margin: [0, 3, 0, 0] });
 
     if (paras(r.summary).length) { h("Profile summary"); paras(r.summary).forEach(function (p) { c.push({ text: p, margin: [0, 0, 0, 4] }); }); }
 
@@ -101,7 +119,7 @@
       defaultStyle: { font: "Roboto", fontSize: 9.5, lineHeight: 1.22, color: "#1F2430" },
       styles: {
         name: { fontSize: 20, bold: true, color: NAVY, alignment: "center" },
-        title: { fontSize: 10.5, color: GREY, alignment: "center", margin: [0, 2, 0, 3] },
+        title: { fontSize: 11, bold: true, color: "#333333", alignment: "center", margin: [0, 2, 0, 3] },
         contact: { fontSize: 8.8, color: GREY, alignment: "center" },
         h: { fontSize: 10, bold: true, color: NAVY, characterSpacing: 0.6 }
       }
@@ -144,10 +162,19 @@
       };
 
       kids.push(new P({ alignment: d.AlignmentType.CENTER, children: [run(clean(r.name), { bold: true, size: 40, color: "1B2A4A" })] }));
-      if (clean(r.title)) kids.push(new P({ alignment: d.AlignmentType.CENTER, spacing: { after: 40 }, children: [run(clean(r.title), { size: 21, color: "4A5266" })] }));
-      if (contactLine(r)) kids.push(new P({ alignment: d.AlignmentType.CENTER, children: [run(contactLine(r), { size: 18, color: "4A5266" })] }));
-      var sub = [clean(r.status), clean(r.credential)].filter(Boolean).join("  |  ");
-      if (sub) kids.push(new P({ alignment: d.AlignmentType.CENTER, children: [run(sub, { size: 18, color: "4A5266" })] }));
+      if (clean(r.title)) kids.push(new P({ alignment: d.AlignmentType.CENTER, spacing: { after: 40 }, children: [run(clean(r.title), { size: 22, bold: true, color: "333333" })] }));
+      if (metaLine(r)) kids.push(new P({ alignment: d.AlignmentType.CENTER, spacing: { after: 20 }, children: [run(metaLine(r), { size: 19, color: "333333" })] }));
+      if (contactLine(r)) {
+        var cParts = [];
+        contactParts(r).forEach(function (p, i) {
+          if (i) cParts.push(run("  |  ", { size: 19, color: "333333" }));
+          cParts.push(p.link
+            ? new d.ExternalHyperlink({ link: p.link, children: [run(p.text, { size: 19, color: p.dark ? "1B2A4A" : "2B66B8" })] })
+            : run(p.text, { size: 19, color: "333333" }));
+        });
+        kids.push(new P({ alignment: d.AlignmentType.CENTER, spacing: { after: 40 }, children: cParts }));
+      }
+      if (clean(r.credential)) kids.push(new P({ alignment: d.AlignmentType.CENTER, children: [run(" " + clean(r.credential) + " ", { size: 19, bold: true, color: "FFFFFF", shading: { type: d.ShadingType.CLEAR, fill: "111111", color: "auto" } })] }));
 
       if (paras(r.summary).length) { heading("Profile summary"); paras(r.summary).forEach(function (p) { kids.push(new P({ spacing: { after: 80 }, children: [run(p)] })); }); }
       if ((r.skillGroups || []).length) {

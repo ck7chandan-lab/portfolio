@@ -119,15 +119,21 @@
   function renderResume() {
     var r = state.resume;
     if (!r) { $("resumeSheet").innerHTML = '<p class="empty">Resume content is not available.</p>'; return; }
-    var contact = [r.location, r.email, r.phone].filter(Boolean).map(esc);
-    if (r.linkedin) contact.push('<a href="' + esc(r.linkedin) + '" target="_blank" rel="noopener">LinkedIn</a>');
-    if (r.website) contact.push('<a href="' + esc(r.website) + '" target="_blank" rel="noopener">' + esc(r.website.replace(/^https?:\/\//, "")) + "</a>");
+    // Header: name / title / location + status / contact links / credential badge
+    var url = function (u) { return /^https?:\/\//i.test(u) ? u : "https://" + u; };
+    var sep = '<span class="rs-sep" aria-hidden="true">|</span>';
+    var meta = [r.location].concat(String(r.status || "").split(/\s*[·|]\s*/)).map(function (x) { return String(x || "").trim(); }).filter(Boolean).map(esc);
+    var contact = [];
+    if (r.email) contact.push('<a href="mailto:' + esc(r.email) + '">' + esc(r.email) + "</a>");
+    if (r.phone) contact.push('<a href="tel:' + esc(String(r.phone).replace(/[^\d+]/g, "")) + '">' + esc(r.phone) + "</a>");
+    if (r.website) contact.push('<a class="rs-lnk" href="' + esc(url(r.website)) + '" target="_blank" rel="noopener">Portfolio</a>');
+    if (r.linkedin) contact.push('<a class="rs-lnk" href="' + esc(url(r.linkedin)) + '" target="_blank" rel="noopener">LinkedIn</a>');
     var h = "";
     h += '<header class="rs-head"><h2>' + esc(r.name) + "</h2>";
     if (r.title) h += '<p class="rs-title">' + esc(r.title) + "</p>";
-    h += '<p class="rs-contact">' + contact.join('<span aria-hidden="true"> · </span>') + "</p>";
-    var sub = [r.status, r.credential].filter(Boolean);
-    if (sub.length) h += '<p class="rs-sub">' + sub.map(esc).join(" · ") + "</p>";
+    if (meta.length) h += '<p class="rs-meta">' + meta.join(sep) + "</p>";
+    if (contact.length) h += '<p class="rs-contact">' + contact.join(sep) + "</p>";
+    if (r.credential) h += '<p class="rs-badge"><span>' + esc(r.credential) + "</span></p>";
     h += "</header>";
     var sec = function (title, body) { if (body) h += '<section class="rs-sec"><h3>' + esc(title) + "</h3>" + body + "</section>"; };
     sec("Profile summary", (r.summary || "").split(/\n{2,}/).filter(Boolean).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join(""));
