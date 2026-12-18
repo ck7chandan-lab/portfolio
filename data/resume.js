@@ -150,7 +150,7 @@ window.CK_DATA["data/resume.json"] = {
     "KindLife — beauty and wellness e-commerce, product discovery and CRO",
     "ShopClues — mobile-first e-commerce experience, games design and development",
     "Aakash Education — web, app and dashboard experience",
-    "Fashion Sale (personal build): Multi-vendor e-commerce web app with a dynamic CMS, built in code with Claude (TypeScript, React, Next.js, Tailwind, NestJS, PostgreSQL) and deployed on Vercel — fashion-sale-iota.vercel.app"
+    "Fashion Sale (personal build): Multi-vendor e-commerce web app with a dynamic CMS, built in code with Claude (TypeScript, React, Next.js, Tailwind, NestJS, PostgreSQL) and deployed on Vercel — https://fashion-sale-iota.vercel.app/"
   ],
   "languages": [
     {
