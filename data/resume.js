@@ -21,7 +21,7 @@ window.CK_DATA["data/resume.json"] = {
     },
     {
       "name": "UX/UI design",
-      "items": "Interaction design • Visual design • Responsive design • Accessibility (WCAG) • Human-centred design • Design systems • Mobile-first design • Cross-platform experience • Rapid prototyping • HCI"
+      "items": "Interaction design • Visual design • Responsive design • Accessibility (WCAG) • Human-centred design • Design systems • Mobile-first design • Cross-platform experience • Prototyping • HCI"
     },
     {
       "name": "UX research & data",
