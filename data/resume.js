@@ -1,7 +1,7 @@
 window.CK_DATA = window.CK_DATA || {};
 window.CK_DATA["data/resume.json"] = {
   "name": "Chandan Kumar",
-  "title": "Principal Product & UI/UX Designer | AI-Native Designer",
+  "title": "Principal Product & UI/UX Designer | Service Designer | AI-Native Designer",
   "location": "Delhi, India",
   "status": "Immediate Joiner | Open to relocate",
   "email": "chandanmodi1310@gmail.com",
@@ -9,7 +9,7 @@ window.CK_DATA["data/resume.json"] = {
   "website": "https://ck7chandan-lab.github.io/portfolio",
   "linkedin": "https://www.linkedin.com/in/chandan-kumar-uxdesigner",
   "credential": "HFI - Certified Usability Architect (CUA™)",
-  "summary": "Principal UX and Product Designer with 9+ years of end-to-end design experience, leading product design for AI-powered enterprise SaaS, healthcare, fintech, HRMS, travel, BFSI, FMCG, edtech, job-tech and e-commerce platforms.\n\nI've worked across enterprises (Dubai Police, Pactera, GAL), healthcare products (Centauri AI Platform, Clinithink, IES) and high-growth consumer brands (Mamaearth, Aqualogica). I partner with Product, Engineering and business stakeholders to turn complex workflows into measurable business outcomes, and I mentor design teams. Open to relocating.",
+  "summary": "Principal Product & UX Designer (HFI CUA™ Certified) with 9+ years of experience driving measurable revenue, conversion, and retention growth across high-scale Consumer Tech (Mamaearth, Aqualogica, The Derma Co) and AI-powered Enterprise SaaS/Healthcare platforms (Centauri AI, Dubai Police). Proven track record of delivering +15% retention and +6.5% conversion uplifts through data-driven UX strategy, scalable Design Systems, and AI-native design workflows (Claude MCP, Cursor AI, n8n). Experienced in leading 0-to-1 product execution, partnering directly with C-suite/Product leaders, and mentoring design teams. Immediate Joiner.",
   "skillGroups": [
     {
       "name": "AI in design (3+ years)",
@@ -149,7 +149,8 @@ window.CK_DATA["data/resume.json"] = {
     "Mamaearth / Aqualogica / The Derma Co — e-commerce UX, checkout optimisation, design system, conversion growth",
     "KindLife — beauty and wellness e-commerce, product discovery and CRO",
     "ShopClues — mobile-first e-commerce experience, games design and development",
-    "Aakash Education — web, app and dashboard experience"
+    "Aakash Education — web, app and dashboard experience",
+    "Fashion Sale (personal build): Multi-vendor e-commerce web app with a dynamic CMS, built in code with Claude (TypeScript, React, Next.js, Tailwind, NestJS, PostgreSQL) and deployed on Vercel — fashion-sale-iota.vercel.app"
   ],
   "languages": [
     {
