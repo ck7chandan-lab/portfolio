@@ -36,6 +36,12 @@
   th{color:var(--muted);font-weight:600}
   .toggle{display:flex;align-items:center;gap:8px;font-size:14px}
   .muted{color:var(--muted);font-size:12px}
+  .typebox{display:flex;gap:8px;margin-top:8px}
+  .typebox button,.cmp button{border:none;background:var(--brand);color:#fff;border-radius:10px;padding:10px 14px;font-size:14px;cursor:pointer;white-space:nowrap}
+  .cmp{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
+  .cmp button.ghost{background:#fff;color:var(--brand);border:1px solid var(--line)}
+  button:disabled{opacity:.5;cursor:default}
+  @media (max-width:560px){.row{grid-template-columns:1fr}}
   .warn{background:#fff2f2;border:1px solid #ffd2d2;color:#a03030;border-radius:10px;padding:10px;font-size:13px;display:none}
 </style>
 </head>
@@ -61,6 +67,10 @@
       <input type="checkbox" id="stream" checked style="width:auto">
       <label for="stream" style="margin:0;color:var(--ink)">Streaming mode: speak each sentence as soon as it arrives (turn off to compare with "wait for the full answer")</label>
     </div>
+    <div style="margin-top:8px" class="toggle">
+      <input type="checkbox" id="nothink" checked style="width:auto">
+      <label for="nothink" style="margin:0;color:var(--ink)">Skip model "thinking" (Gemini 2.5 Flash thinks before answering by default, which delays the first word)</label>
+    </div>
     <div id="warn" class="warn"></div>
   </div>
 
@@ -74,6 +84,7 @@
         <span class="chip" data-q="Give me 3 quick indoor activities for a 5 year old.">🧩 Activities</span>
       </div>
     </div>
+    <form id="typeForm" class="typebox"><input id="typed" placeholder="Or type your question here" aria-label="Type your question"><button type="submit">Ask</button></form>
     <div id="chat"></div>
   </div>
 
@@ -85,12 +96,13 @@
       <tbody id="log"></tbody>
     </table>
     <p class="muted" id="avg"></p>
+    <div class="cmp"><button id="compare" type="button">Run comparison (3 × each setup, same question)</button> <button id="clearLog" type="button" class="ghost">Clear log</button></div>
   </div>
 </div>
 
 <script>
 const $ = id => document.getElementById(id);
-const keyEl = $('key'), modelEl = $('model'), langEl = $('lang'), streamEl = $('stream');
+const keyEl = $('key'), modelEl = $('model'), langEl = $('lang'), streamEl = $('stream'), noThinkEl = $('nothink');
 const mic = $('mic'), statusEl = $('status'), chat = $('chat'), logEl = $('log');
 
 // Restore settings
@@ -103,7 +115,8 @@ if (!SR) { const w=$('warn'); w.style.display='block'; w.textContent='Speech rec
 
 const SYSTEM = "You are TinyTalk, a warm, practical helper for parents of young children. Answer in 3 to 5 short spoken sentences, simple words, no lists or markdown, because your answer is read aloud. For stories, keep them gentle and under one minute. If something sounds like a medical emergency, tell the parent to contact a doctor right away.";
 
-let rec = null, runs = [], busy = false;
+let rec = null, runs = [], busy = false, ctrl = null;
+const isHindi = () => langEl.value.startsWith('hi');
 
 function setStatus(t){ statusEl.textContent = t; }
 function bubble(cls, text){ const d=document.createElement('div'); d.className='bubble '+cls; d.textContent=text; chat.prepend(d); return d; }
@@ -115,30 +128,45 @@ function speak(text, onFirst){
   if(!clean) return;
   const u = new SpeechSynthesisUtterance(clean);
   u.lang = langEl.value;
+  try{ const v = pickVoice(); if(v) u.voice = v; }catch(e){}
   pending++;
   u.onstart = () => { if(!firstAudioAt){ firstAudioAt = performance.now(); onFirst && onFirst(); } mic.className='speaking'; setStatus('Speaking… tap the mic to interrupt'); };
   u.onend = u.onerror = () => { pending--; if(pending<=0 && !busy){ mic.className=''; setStatus('Tap the mic and speak'); } };
   speechSynthesis.speak(u);
 }
 function stopSpeaking(){ speechSynthesis.cancel(); pending = 0; }
+// Pick a voice that matches the chosen language (Chrome otherwise may read Hindi with an English voice)
+function pickVoice(){
+  const vs = speechSynthesis.getVoices(); const l = langEl.value.toLowerCase();
+  return vs.find(v=>v.lang.toLowerCase()===l) || vs.find(v=>v.lang.toLowerCase().startsWith(l.slice(0,2))) || null;
+}
+speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices();
 
 // ---- Gemini calls ----
-function body(q){ return JSON.stringify({ systemInstruction:{parts:[{text:SYSTEM}]}, contents:[{role:'user',parts:[{text:q}]}], generationConfig:{temperature:0.7,maxOutputTokens:400} }); }
-function url(stream){ const m=encodeURIComponent(modelEl.value.trim()||'gemini-2.5-flash'); const k=encodeURIComponent(keyEl.value.trim());
-  return `https://generativelanguage.googleapis.com/v1beta/models/${m}:${stream?'streamGenerateContent?alt=sse&':'generateContent?'}key=${k}`; }
+function body(q){
+  const sys = SYSTEM + (isHindi() ? " Always reply in simple Hindi, written in Devanagari script." : " Reply in English.");
+  const gen = { temperature:0.7, maxOutputTokens:400 };
+  if(noThinkEl.checked) gen.thinkingConfig = { thinkingBudget: 0 };
+  return JSON.stringify({ systemInstruction:{parts:[{text:sys}]}, contents:[{role:'user',parts:[{text:q}]}], generationConfig:gen });
+}
+function url(stream){ const m=encodeURIComponent(modelEl.value.trim()||'gemini-2.5-flash');
+  return `https://generativelanguage.googleapis.com/v1beta/models/${m}:${stream?'streamGenerateContent?alt=sse':'generateContent'}`; }
+function req(q){ return { method:'POST', signal: ctrl.signal, headers:{'Content-Type':'application/json','x-goog-api-key':keyEl.value.trim()}, body: body(q) }; }
 
 async function ask(q){
   if(!keyEl.value.trim()){ setStatus('Paste your Gemini API key first'); keyEl.focus(); return; }
+  if(ctrl) ctrl.abort();           // a new question cancels the one still loading
+  ctrl = new AbortController(); const myCtrl = ctrl;
   stopSpeaking(); busy = true; firstAudioAt = null;
   bubble('you', q);
   const out = bubble('ai', '…');
   const t0 = performance.now(); let tFirst = null, full = '';
   const streaming = streamEl.checked;
-  const run = { n: runs.length+1, mode: streaming ? 'Streaming' : 'Wait for full', first:null, audio:null, total:null };
+  const run = { n: runs.length+1, mode: (streaming ? 'Streaming' : 'Wait for full') + (noThinkEl.checked ? '' : ' + thinking'), first:null, audio:null, total:null };
   setStatus('Thinking…');
   try{
     if(streaming){
-      const res = await fetch(url(true), {method:'POST', headers:{'Content-Type':'application/json'}, body: body(q)});
+      const res = await fetch(url(true), req(q));
       if(!res.ok) throw new Error(await res.text());
       const reader = res.body.getReader(); const dec = new TextDecoder(); let buf = '', sentenceBuf = '';
       while(true){
@@ -157,11 +185,13 @@ async function ask(q){
         }
       }
       if(sentenceBuf.trim()) speak(sentenceBuf);
+      if(!full) throw new Error('The model returned no text. Try again, or turn on "Skip model thinking".');
     } else {
-      const res = await fetch(url(false), {method:'POST', headers:{'Content-Type':'application/json'}, body: body(q)});
+      const res = await fetch(url(false), req(q));
       if(!res.ok) throw new Error(await res.text());
       const j = await res.json();
       full = (j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('');
+      if(!full) throw new Error('The model returned no text. Try again, or turn on "Skip model thinking".');
       tFirst = performance.now(); out.textContent = full; speak(full);
     }
     run.first = tFirst - t0; run.total = performance.now() - t0;
@@ -169,10 +199,12 @@ async function ask(q){
     await waitAudio(); run.audio = firstAudioAt ? firstAudioAt - t0 : null;
     runs.push(run); renderLog();
   }catch(err){
+    if(err.name==='AbortError'){ out.textContent = '(cancelled)'; return; }
     out.textContent = 'Error: ' + String(err.message||err).slice(0,300);
     setStatus('Something went wrong. Check the key and model name.');
   }finally{
-    busy = false; if(pending<=0){ mic.className=''; if(!statusEl.textContent.startsWith('Something')) setStatus('Tap the mic and speak'); }
+    if(myCtrl!==ctrl) return;      // a newer question owns the UI now
+    busy = false; ctrl = null; if(pending<=0){ mic.className=''; if(!statusEl.textContent.startsWith('Something')) setStatus('Tap the mic and speak'); }
   }
 }
 
@@ -180,7 +212,8 @@ function ms(v){ return v==null ? '–' : (v/1000).toFixed(2)+' s'; }
 function renderLog(){
   logEl.innerHTML = runs.slice().reverse().map(r=>`<tr><td>${r.n}</td><td>${r.mode}</td><td>${ms(r.first)}</td><td>${ms(r.audio)}</td><td>${ms(r.total)}</td></tr>`).join('');
   const avg = mode => { const a = runs.filter(r=>r.mode===mode && r.audio!=null); return a.length ? (a.reduce((s,r)=>s+r.audio,0)/a.length/1000).toFixed(2)+' s ('+a.length+' runs)' : '–'; };
-  $('avg').textContent = `Average time to first audio. Streaming: ${avg('Streaming')} · Wait for full: ${avg('Wait for full')}`;
+  const modes = [...new Set(runs.map(r=>r.mode))];
+  $('avg').textContent = 'Average time to first audio. ' + modes.map(m=>`${m}: ${avg(m)}`).join(' · ');
 }
 
 // ---- Speech input ----
@@ -189,14 +222,32 @@ mic.onclick = () => {
   if(!SR){ setStatus('Use Chrome for voice, or tap an example below'); return; }
   if(rec){ rec.stop(); return; }
   rec = new SR(); rec.lang = langEl.value; rec.interimResults = true; rec.maxAlternatives = 1;
-  let finalText = '';
+  let finalText = '', errored = false;
   rec.onstart = () => { mic.className='listening'; setStatus('Listening…'); };
-  rec.onresult = e => { let interim=''; for(const r of e.results){ if(r.isFinal) finalText = r[0].transcript; else interim += r[0].transcript; } setStatus(interim ? '“'+interim+'”' : 'Listening…'); };
-  rec.onerror = e => { setStatus('Mic error: '+e.error); };
-  rec.onend = () => { rec = null; mic.className=''; if(finalText.trim()) ask(finalText.trim()); else setStatus('Did not catch that. Tap and try again.'); };
+  rec.onresult = e => { let interim=''; finalText = ''; for(const r of e.results){ if(r.isFinal) finalText += r[0].transcript; else interim += r[0].transcript; } setStatus(interim ? '“'+interim+'”' : 'Listening…'); };
+  rec.onerror = e => { errored = true; setStatus(e.error==='not-allowed' ? 'Microphone is blocked. Allow it in the browser, or type below.' : 'Mic error: '+e.error); };
+  rec.onend = () => { rec = null; mic.className=''; if(finalText.trim()) ask(finalText.trim()); else if(!errored) setStatus('Did not catch that. Tap and try again.'); };
   rec.start();
 };
 document.querySelectorAll('.chip').forEach(c => c.onclick = () => ask(c.dataset.q));
+$('typeForm').onsubmit = e => { e.preventDefault(); const q = $('typed').value.trim(); if(q){ $('typed').value=''; ask(q); } };
+$('clearLog').onclick = () => { runs = []; renderLog(); };
+
+// ---- One-click A/B test: same question, 3 runs in each mode, alternating ----
+const waitIdle = () => new Promise(r => { const t=setInterval(()=>{ if(!busy && pending<=0 && !speechSynthesis.speaking){ clearInterval(t); r(); } },200); });
+$('compare').onclick = async () => {
+  if(!keyEl.value.trim()){ setStatus('Paste your Gemini API key first'); keyEl.focus(); return; }
+  const btn = $('compare'); btn.disabled = true; const was = [streamEl.checked, noThinkEl.checked];
+  const q = isHindi() ? 'मेरा 3 साल का बच्चा रात में नहीं सोता। मैं क्या करूँ?' : "My 3 year old won't sleep at night. What can I try?";
+  // v1 (wait for full answer, model thinking on) -> wait, no thinking -> streaming, no thinking; 3 rounds
+  const plan = [[false,false],[false,true],[true,true]];
+  for(let i=0;i<9;i++){
+    [streamEl.checked, noThinkEl.checked] = plan[i%3];
+    setStatus(`Comparison run ${i+1} of 9…`);
+    await ask(q); await waitIdle();
+  }
+  [streamEl.checked, noThinkEl.checked] = was; btn.disabled = false; setStatus('Comparison done. See the latency log.');
+};
 </script>
 </body>
 </html>
