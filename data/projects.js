@@ -1,8 +1,8 @@
 window.CK_DATA = window.CK_DATA || {};
 window.CK_DATA["data/projects.json"] = [
   {
-    "slug": "ies-healthcar",
-    "title": "IES Healthcar",
+    "slug": "ies-healthca",
+    "title": "IES Healthca",
     "status": "published",
     "featured": false,
     "client": "",
@@ -87,7 +87,7 @@ window.CK_DATA["data/projects.json"] = [
         "type": "image",
         "image": "/assets/uploads/untitled-3lzq4-services-desktop-mex8n.png",
         "caption": "Mobiles Templates",
-        "width": "full"
+        "width": "contained"
       },
       {
         "type": "grid",
@@ -154,17 +154,17 @@ window.CK_DATA["data/projects.json"] = [
           }
         ],
         "size": "m",
-        "gap": 6
+        "gap": 0
+      },
+      {
+        "type": "text",
+        "text": "Dashboard"
       },
       {
         "type": "image",
         "image": "/assets/uploads/ies-healthcar-portal-01-sign-in-55n4j.png",
         "caption": "",
         "width": "full"
-      },
-      {
-        "type": "text",
-        "text": "Dashboard"
       },
       {
         "type": "image",
