@@ -1,134 +1,197 @@
 [
   {
-    "slug": "aqualogica-ux-case-study",
-    "title": "Aqualogica UX Case Study",
+    "slug": "ies-healthcar",
+    "title": "IES Healthcar",
     "status": "published",
     "featured": false,
     "client": "",
     "category": "",
-    "domain": "E-commerce",
-    "year": "2022",
-    "date": "2026-11-02",
-    "role": "Sr. UI/UX Designer and UX Researcher",
-    "tools": [
-      "Figma"
-    ],
+    "domain": "",
+    "year": "2026",
+    "date": "2026-12-25",
+    "role": "",
+    "tools": [],
     "tags": [],
     "summary": "",
-    "cover": "/assets/uploads/untitled-5oxxc-cover-0dfsr.jpg",
+    "cover": "/assets/uploads/untitled-3lzq4-cover-f7w0o.jpg",
     "bg": "",
     "modules": [
       {
         "type": "image",
-        "image": "/assets/uploads/untitled-5oxxc-1-z4uwb.png",
+        "image": "/assets/uploads/untitled-3lzq4-case-study-thumbnail-ies-healthcare-egcmn.png",
+        "caption": "Desktop Templates",
+        "width": "full"
+      },
+      {
+        "type": "image",
+        "image": "/assets/uploads/untitled-3lzq4-about-desktop-m7gpr.png",
         "caption": "",
         "width": "full"
       },
       {
         "type": "image",
-        "image": "/assets/uploads/untitled-5oxxc-2-z41w6.jpg",
+        "image": "/assets/uploads/untitled-3lzq4-academic-desktop-kiuxj.png",
         "caption": "",
         "width": "full"
       },
       {
         "type": "image",
-        "image": "/assets/uploads/untitled-5oxxc-3-xhpfa.jpg",
+        "image": "/assets/uploads/untitled-3lzq4-careers-desktop-l95fg.png",
         "caption": "",
         "width": "full"
       },
       {
         "type": "image",
-        "image": "/assets/uploads/untitled-5oxxc-4-y6psy.jpg",
+        "image": "/assets/uploads/untitled-3lzq4-clinical-careers-desktop-lxnqu.png",
         "caption": "",
         "width": "full"
       },
       {
         "type": "image",
-        "image": "/assets/uploads/untitled-5oxxc-5-z7sfy.jpg",
+        "image": "/assets/uploads/untitled-3lzq4-contact-desktop-ld2yt.png",
         "caption": "",
         "width": "full"
       },
       {
         "type": "image",
-        "image": "/assets/uploads/untitled-5oxxc-6-zhf2t.jpg",
+        "image": "/assets/uploads/untitled-3lzq4-education-desktop-nqrx4.png",
         "caption": "",
         "width": "full"
       },
       {
         "type": "image",
-        "image": "/assets/uploads/untitled-5oxxc-7-x5mjj.jpg",
+        "image": "/assets/uploads/untitled-3lzq4-home-desktop-ntgrn.png",
         "caption": "",
         "width": "full"
       },
       {
         "type": "image",
-        "image": "/assets/uploads/untitled-5oxxc-8-y84kh.jpg",
+        "image": "/assets/uploads/untitled-3lzq4-non-clinical-careers-desktop-mvhzt.png",
         "caption": "",
         "width": "full"
       },
       {
         "type": "image",
-        "image": "/assets/uploads/untitled-5oxxc-9-ybt77.jpg",
+        "image": "/assets/uploads/untitled-3lzq4-portal-flow-label-ht6dc.png",
         "caption": "",
         "width": "full"
       },
       {
         "type": "image",
-        "image": "/assets/uploads/untitled-5oxxc-10-0nxk1.jpg",
+        "image": "/assets/uploads/untitled-3lzq4-scholarly-activity-desktop-mpurt.png",
         "caption": "",
         "width": "full"
       },
       {
         "type": "image",
-        "image": "/assets/uploads/untitled-5oxxc-11-08f4e.jpg",
+        "image": "/assets/uploads/untitled-3lzq4-services-desktop-mex8n.png",
+        "caption": "Mobiles Templates",
+        "width": "full"
+      },
+      {
+        "type": "grid",
+        "images": [
+          {
+            "image": "/assets/uploads/ies-healthcare-about-mobile-iu334.png",
+            "caption": "",
+            "w": 375,
+            "h": 5683
+          },
+          {
+            "image": "/assets/uploads/ies-healthcare-academic-mobile-fggtv.png",
+            "caption": "",
+            "w": 375,
+            "h": 3696
+          },
+          {
+            "image": "/assets/uploads/ies-healthcare-careers-mobile-hfykb.png",
+            "caption": "",
+            "w": 375,
+            "h": 4475
+          },
+          {
+            "image": "/assets/uploads/ies-healthcare-clinical-careers-mobile-egoo8.png",
+            "caption": "",
+            "w": 375,
+            "h": 2525
+          },
+          {
+            "image": "/assets/uploads/ies-healthcare-contact-mobile-ftz9y.png",
+            "caption": "",
+            "w": 375,
+            "h": 4209
+          },
+          {
+            "image": "/assets/uploads/ies-healthcare-education-mobile-kpgg5.png",
+            "caption": "",
+            "w": 375,
+            "h": 4169
+          },
+          {
+            "image": "/assets/uploads/ies-healthcare-home-mobile-kccae.png",
+            "caption": "",
+            "w": 375,
+            "h": 7907
+          },
+          {
+            "image": "/assets/uploads/ies-healthcare-non-clinical-careers-mobile-g0zy4.png",
+            "caption": "",
+            "w": 375,
+            "h": 2711
+          },
+          {
+            "image": "/assets/uploads/ies-healthcare-services-mobile-jh15w.png",
+            "caption": "",
+            "w": 375,
+            "h": 3621
+          },
+          {
+            "image": "/assets/uploads/ies-healthcare-scholarly-activity-mobile-lqae5.png",
+            "caption": "",
+            "w": 375,
+            "h": 5030
+          }
+        ],
+        "size": "m",
+        "gap": 6
+      },
+      {
+        "type": "image",
+        "image": "/assets/uploads/ies-healthcar-portal-01-sign-in-55n4j.png",
+        "caption": "",
+        "width": "full"
+      },
+      {
+        "type": "text",
+        "text": "Dashboard"
+      },
+      {
+        "type": "image",
+        "image": "/assets/uploads/ies-healthcar-portal-02-overview-42qoh.png",
         "caption": "",
         "width": "full"
       },
       {
         "type": "image",
-        "image": "/assets/uploads/untitled-5oxxc-12-yu4nd.jpg",
+        "image": "/assets/uploads/ies-healthcar-portal-03-my-schedule-4f2a3.png",
         "caption": "",
         "width": "full"
       },
       {
         "type": "image",
-        "image": "/assets/uploads/untitled-5oxxc-13-z9dtq.jpg",
+        "image": "/assets/uploads/ies-healthcar-portal-04-credentialing-4zbj6.png",
         "caption": "",
         "width": "full"
       },
       {
         "type": "image",
-        "image": "/assets/uploads/untitled-5oxxc-14-07rps.jpg",
+        "image": "/assets/uploads/ies-healthcar-portal-05-education-cme-4czuh.png",
         "caption": "",
         "width": "full"
       },
       {
         "type": "image",
-        "image": "/assets/uploads/untitled-5oxxc-15-02ctt.jpg",
-        "caption": "",
-        "width": "full"
-      },
-      {
-        "type": "image",
-        "image": "/assets/uploads/untitled-5oxxc-16-0mfss.jpg",
-        "caption": "",
-        "width": "full"
-      },
-      {
-        "type": "image",
-        "image": "/assets/uploads/untitled-5oxxc-17-zq29u.jpg",
-        "caption": "",
-        "width": "full"
-      },
-      {
-        "type": "image",
-        "image": "/assets/uploads/untitled-5oxxc-18-0g6xm.jpg",
-        "caption": "",
-        "width": "full"
-      },
-      {
-        "type": "image",
-        "image": "/assets/uploads/untitled-5oxxc-19-y4v5g.png",
+        "image": "/assets/uploads/ies-healthcar-portal-06-pay-statements-5t57w.png",
         "caption": "",
         "width": "full"
       }
@@ -371,6 +434,142 @@
       {
         "type": "image",
         "image": "/assets/uploads/design-system-thank-you-ys2lq.png",
+        "caption": "",
+        "width": "full"
+      }
+    ],
+    "link": ""
+  },
+  {
+    "slug": "aqualogica-ux-case-study",
+    "title": "Aqualogica UX Case Study",
+    "status": "published",
+    "featured": false,
+    "client": "",
+    "category": "",
+    "domain": "E-commerce",
+    "year": "2022",
+    "date": "2026-11-02",
+    "role": "Sr. UI/UX Designer and UX Researcher",
+    "tools": [
+      "Figma"
+    ],
+    "tags": [],
+    "summary": "",
+    "cover": "/assets/uploads/untitled-5oxxc-cover-0dfsr.jpg",
+    "bg": "",
+    "modules": [
+      {
+        "type": "image",
+        "image": "/assets/uploads/untitled-5oxxc-1-z4uwb.png",
+        "caption": "",
+        "width": "full"
+      },
+      {
+        "type": "image",
+        "image": "/assets/uploads/untitled-5oxxc-2-z41w6.jpg",
+        "caption": "",
+        "width": "full"
+      },
+      {
+        "type": "image",
+        "image": "/assets/uploads/untitled-5oxxc-3-xhpfa.jpg",
+        "caption": "",
+        "width": "full"
+      },
+      {
+        "type": "image",
+        "image": "/assets/uploads/untitled-5oxxc-4-y6psy.jpg",
+        "caption": "",
+        "width": "full"
+      },
+      {
+        "type": "image",
+        "image": "/assets/uploads/untitled-5oxxc-5-z7sfy.jpg",
+        "caption": "",
+        "width": "full"
+      },
+      {
+        "type": "image",
+        "image": "/assets/uploads/untitled-5oxxc-6-zhf2t.jpg",
+        "caption": "",
+        "width": "full"
+      },
+      {
+        "type": "image",
+        "image": "/assets/uploads/untitled-5oxxc-7-x5mjj.jpg",
+        "caption": "",
+        "width": "full"
+      },
+      {
+        "type": "image",
+        "image": "/assets/uploads/untitled-5oxxc-8-y84kh.jpg",
+        "caption": "",
+        "width": "full"
+      },
+      {
+        "type": "image",
+        "image": "/assets/uploads/untitled-5oxxc-9-ybt77.jpg",
+        "caption": "",
+        "width": "full"
+      },
+      {
+        "type": "image",
+        "image": "/assets/uploads/untitled-5oxxc-10-0nxk1.jpg",
+        "caption": "",
+        "width": "full"
+      },
+      {
+        "type": "image",
+        "image": "/assets/uploads/untitled-5oxxc-11-08f4e.jpg",
+        "caption": "",
+        "width": "full"
+      },
+      {
+        "type": "image",
+        "image": "/assets/uploads/untitled-5oxxc-12-yu4nd.jpg",
+        "caption": "",
+        "width": "full"
+      },
+      {
+        "type": "image",
+        "image": "/assets/uploads/untitled-5oxxc-13-z9dtq.jpg",
+        "caption": "",
+        "width": "full"
+      },
+      {
+        "type": "image",
+        "image": "/assets/uploads/untitled-5oxxc-14-07rps.jpg",
+        "caption": "",
+        "width": "full"
+      },
+      {
+        "type": "image",
+        "image": "/assets/uploads/untitled-5oxxc-15-02ctt.jpg",
+        "caption": "",
+        "width": "full"
+      },
+      {
+        "type": "image",
+        "image": "/assets/uploads/untitled-5oxxc-16-0mfss.jpg",
+        "caption": "",
+        "width": "full"
+      },
+      {
+        "type": "image",
+        "image": "/assets/uploads/untitled-5oxxc-17-zq29u.jpg",
+        "caption": "",
+        "width": "full"
+      },
+      {
+        "type": "image",
+        "image": "/assets/uploads/untitled-5oxxc-18-0g6xm.jpg",
+        "caption": "",
+        "width": "full"
+      },
+      {
+        "type": "image",
+        "image": "/assets/uploads/untitled-5oxxc-19-y4v5g.png",
         "caption": "",
         "width": "full"
       }
