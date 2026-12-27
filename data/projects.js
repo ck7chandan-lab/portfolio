@@ -15,12 +15,12 @@ window.CK_DATA["data/projects.json"] = [
     "tags": [],
     "summary": "",
     "cover": "/assets/uploads/untitled-3lzq4-cover-f7w0o.jpg",
-    "bg": "",
+    "bg": "#b8ecf9",
     "modules": [
       {
         "type": "image",
         "image": "/assets/uploads/untitled-3lzq4-case-study-thumbnail-ies-healthcare-egcmn.png",
-        "caption": "Desktop Templates",
+        "caption": "",
         "width": "full"
       },
       {
@@ -197,7 +197,10 @@ window.CK_DATA["data/projects.json"] = [
         "width": "full"
       }
     ],
-    "link": ""
+    "link": "",
+    "gap": 40,
+    "padX": 40,
+    "padY": 40
   },
   {
     "slug": "clarion-view-centauri",
