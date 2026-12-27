@@ -1,207 +1,5 @@
 [
   {
-    "slug": "ies-healthca",
-    "title": "IES Healthca",
-    "status": "published",
-    "featured": false,
-    "client": "",
-    "category": "",
-    "domain": "",
-    "year": "2026",
-    "date": "2026-12-25",
-    "role": "",
-    "tools": [],
-    "tags": [],
-    "summary": "",
-    "cover": "/assets/uploads/untitled-3lzq4-cover-f7w0o.jpg",
-    "bg": "#b8ecf9",
-    "modules": [
-      {
-        "type": "image",
-        "image": "/assets/uploads/untitled-3lzq4-case-study-thumbnail-ies-healthcare-egcmn.png",
-        "caption": "",
-        "width": "full"
-      },
-      {
-        "type": "image",
-        "image": "/assets/uploads/untitled-3lzq4-about-desktop-m7gpr.png",
-        "caption": "",
-        "width": "full"
-      },
-      {
-        "type": "image",
-        "image": "/assets/uploads/untitled-3lzq4-academic-desktop-kiuxj.png",
-        "caption": "",
-        "width": "full"
-      },
-      {
-        "type": "image",
-        "image": "/assets/uploads/untitled-3lzq4-careers-desktop-l95fg.png",
-        "caption": "",
-        "width": "full"
-      },
-      {
-        "type": "image",
-        "image": "/assets/uploads/untitled-3lzq4-clinical-careers-desktop-lxnqu.png",
-        "caption": "",
-        "width": "full"
-      },
-      {
-        "type": "image",
-        "image": "/assets/uploads/untitled-3lzq4-contact-desktop-ld2yt.png",
-        "caption": "",
-        "width": "full"
-      },
-      {
-        "type": "image",
-        "image": "/assets/uploads/untitled-3lzq4-education-desktop-nqrx4.png",
-        "caption": "",
-        "width": "full"
-      },
-      {
-        "type": "image",
-        "image": "/assets/uploads/untitled-3lzq4-home-desktop-ntgrn.png",
-        "caption": "",
-        "width": "full"
-      },
-      {
-        "type": "image",
-        "image": "/assets/uploads/untitled-3lzq4-non-clinical-careers-desktop-mvhzt.png",
-        "caption": "",
-        "width": "full"
-      },
-      {
-        "type": "image",
-        "image": "/assets/uploads/untitled-3lzq4-portal-flow-label-ht6dc.png",
-        "caption": "",
-        "width": "full"
-      },
-      {
-        "type": "image",
-        "image": "/assets/uploads/untitled-3lzq4-scholarly-activity-desktop-mpurt.png",
-        "caption": "",
-        "width": "full"
-      },
-      {
-        "type": "image",
-        "image": "/assets/uploads/untitled-3lzq4-services-desktop-mex8n.png",
-        "caption": "Mobiles Templates",
-        "width": "contained"
-      },
-      {
-        "type": "grid",
-        "images": [
-          {
-            "image": "/assets/uploads/ies-healthcare-about-mobile-iu334.png",
-            "caption": "",
-            "w": 375,
-            "h": 5683
-          },
-          {
-            "image": "/assets/uploads/ies-healthcare-academic-mobile-fggtv.png",
-            "caption": "",
-            "w": 375,
-            "h": 3696
-          },
-          {
-            "image": "/assets/uploads/ies-healthcare-careers-mobile-hfykb.png",
-            "caption": "",
-            "w": 375,
-            "h": 4475
-          },
-          {
-            "image": "/assets/uploads/ies-healthcare-clinical-careers-mobile-egoo8.png",
-            "caption": "",
-            "w": 375,
-            "h": 2525
-          },
-          {
-            "image": "/assets/uploads/ies-healthcare-contact-mobile-ftz9y.png",
-            "caption": "",
-            "w": 375,
-            "h": 4209
-          },
-          {
-            "image": "/assets/uploads/ies-healthcare-education-mobile-kpgg5.png",
-            "caption": "",
-            "w": 375,
-            "h": 4169
-          },
-          {
-            "image": "/assets/uploads/ies-healthcare-home-mobile-kccae.png",
-            "caption": "",
-            "w": 375,
-            "h": 7907
-          },
-          {
-            "image": "/assets/uploads/ies-healthcare-non-clinical-careers-mobile-g0zy4.png",
-            "caption": "",
-            "w": 375,
-            "h": 2711
-          },
-          {
-            "image": "/assets/uploads/ies-healthcare-services-mobile-jh15w.png",
-            "caption": "",
-            "w": 375,
-            "h": 3621
-          },
-          {
-            "image": "/assets/uploads/ies-healthcare-scholarly-activity-mobile-lqae5.png",
-            "caption": "",
-            "w": 375,
-            "h": 5030
-          }
-        ],
-        "size": "m",
-        "gap": 0
-      },
-      {
-        "type": "text",
-        "text": "Dashboard"
-      },
-      {
-        "type": "image",
-        "image": "/assets/uploads/ies-healthcar-portal-01-sign-in-55n4j.png",
-        "caption": "",
-        "width": "full"
-      },
-      {
-        "type": "image",
-        "image": "/assets/uploads/ies-healthcar-portal-02-overview-42qoh.png",
-        "caption": "",
-        "width": "full"
-      },
-      {
-        "type": "image",
-        "image": "/assets/uploads/ies-healthcar-portal-03-my-schedule-4f2a3.png",
-        "caption": "",
-        "width": "full"
-      },
-      {
-        "type": "image",
-        "image": "/assets/uploads/ies-healthcar-portal-04-credentialing-4zbj6.png",
-        "caption": "",
-        "width": "full"
-      },
-      {
-        "type": "image",
-        "image": "/assets/uploads/ies-healthcar-portal-05-education-cme-4czuh.png",
-        "caption": "",
-        "width": "full"
-      },
-      {
-        "type": "image",
-        "image": "/assets/uploads/ies-healthcar-portal-06-pay-statements-5t57w.png",
-        "caption": "",
-        "width": "full"
-      }
-    ],
-    "link": "",
-    "gap": 40,
-    "padX": 40,
-    "padY": 40
-  },
-  {
     "slug": "clarion-view-centauri",
     "title": "Clarion View - Centauri",
     "status": "published",
@@ -757,32 +555,206 @@
     "link": ""
   },
   {
-    "slug": "ies-healthcare",
-    "title": "IES Healthcare",
-    "status": "draft",
+    "slug": "ies-healthca",
+    "title": "IES Healthca",
+    "status": "published",
     "featured": false,
     "client": "",
     "category": "",
-    "domain": "Healthcare",
+    "domain": "",
     "year": "2026",
-    "date": "2026-12-12",
+    "date": "2026-12-25",
     "role": "",
     "tools": [],
-    "tags": [
-      "Healthcare"
-    ],
+    "tags": [],
     "summary": "",
-    "cover": "/assets/uploads/untitled-mltfd-cover-pdr3i.jpg",
-    "bg": "",
+    "cover": "/assets/uploads/untitled-3lzq4-cover-f7w0o.jpg",
+    "bg": "#b8ecf9",
     "modules": [
       {
         "type": "image",
-        "image": "/assets/uploads/untitled-mltfd-9-pbdjb.png",
+        "image": "/assets/uploads/untitled-3lzq4-case-study-thumbnail-ies-healthcare-egcmn.png",
+        "caption": "",
+        "width": "full"
+      },
+      {
+        "type": "image",
+        "image": "/assets/uploads/untitled-3lzq4-about-desktop-m7gpr.png",
+        "caption": "",
+        "width": "full"
+      },
+      {
+        "type": "image",
+        "image": "/assets/uploads/untitled-3lzq4-academic-desktop-kiuxj.png",
+        "caption": "",
+        "width": "full"
+      },
+      {
+        "type": "image",
+        "image": "/assets/uploads/untitled-3lzq4-careers-desktop-l95fg.png",
+        "caption": "",
+        "width": "full"
+      },
+      {
+        "type": "image",
+        "image": "/assets/uploads/untitled-3lzq4-clinical-careers-desktop-lxnqu.png",
+        "caption": "",
+        "width": "full"
+      },
+      {
+        "type": "image",
+        "image": "/assets/uploads/untitled-3lzq4-contact-desktop-ld2yt.png",
+        "caption": "",
+        "width": "full"
+      },
+      {
+        "type": "image",
+        "image": "/assets/uploads/untitled-3lzq4-education-desktop-nqrx4.png",
+        "caption": "",
+        "width": "full"
+      },
+      {
+        "type": "image",
+        "image": "/assets/uploads/untitled-3lzq4-home-desktop-ntgrn.png",
+        "caption": "",
+        "width": "full"
+      },
+      {
+        "type": "image",
+        "image": "/assets/uploads/untitled-3lzq4-non-clinical-careers-desktop-mvhzt.png",
+        "caption": "",
+        "width": "full"
+      },
+      {
+        "type": "image",
+        "image": "/assets/uploads/untitled-3lzq4-portal-flow-label-ht6dc.png",
+        "caption": "",
+        "width": "full"
+      },
+      {
+        "type": "image",
+        "image": "/assets/uploads/untitled-3lzq4-scholarly-activity-desktop-mpurt.png",
+        "caption": "",
+        "width": "full"
+      },
+      {
+        "type": "image",
+        "image": "/assets/uploads/untitled-3lzq4-services-desktop-mex8n.png",
+        "caption": "Mobiles Templates",
+        "width": "contained"
+      },
+      {
+        "type": "grid",
+        "images": [
+          {
+            "image": "/assets/uploads/ies-healthcare-about-mobile-iu334.png",
+            "caption": "",
+            "w": 375,
+            "h": 5683
+          },
+          {
+            "image": "/assets/uploads/ies-healthcare-academic-mobile-fggtv.png",
+            "caption": "",
+            "w": 375,
+            "h": 3696
+          },
+          {
+            "image": "/assets/uploads/ies-healthcare-careers-mobile-hfykb.png",
+            "caption": "",
+            "w": 375,
+            "h": 4475
+          },
+          {
+            "image": "/assets/uploads/ies-healthcare-clinical-careers-mobile-egoo8.png",
+            "caption": "",
+            "w": 375,
+            "h": 2525
+          },
+          {
+            "image": "/assets/uploads/ies-healthcare-contact-mobile-ftz9y.png",
+            "caption": "",
+            "w": 375,
+            "h": 4209
+          },
+          {
+            "image": "/assets/uploads/ies-healthcare-education-mobile-kpgg5.png",
+            "caption": "",
+            "w": 375,
+            "h": 4169
+          },
+          {
+            "image": "/assets/uploads/ies-healthcare-home-mobile-kccae.png",
+            "caption": "",
+            "w": 375,
+            "h": 7907
+          },
+          {
+            "image": "/assets/uploads/ies-healthcare-non-clinical-careers-mobile-g0zy4.png",
+            "caption": "",
+            "w": 375,
+            "h": 2711
+          },
+          {
+            "image": "/assets/uploads/ies-healthcare-services-mobile-jh15w.png",
+            "caption": "",
+            "w": 375,
+            "h": 3621
+          },
+          {
+            "image": "/assets/uploads/ies-healthcare-scholarly-activity-mobile-lqae5.png",
+            "caption": "",
+            "w": 375,
+            "h": 5030
+          }
+        ],
+        "size": "m",
+        "gap": 0
+      },
+      {
+        "type": "text",
+        "text": "Dashboard"
+      },
+      {
+        "type": "image",
+        "image": "/assets/uploads/ies-healthcar-portal-01-sign-in-55n4j.png",
+        "caption": "",
+        "width": "full"
+      },
+      {
+        "type": "image",
+        "image": "/assets/uploads/ies-healthcar-portal-02-overview-42qoh.png",
+        "caption": "",
+        "width": "full"
+      },
+      {
+        "type": "image",
+        "image": "/assets/uploads/ies-healthcar-portal-03-my-schedule-4f2a3.png",
+        "caption": "",
+        "width": "full"
+      },
+      {
+        "type": "image",
+        "image": "/assets/uploads/ies-healthcar-portal-04-credentialing-4zbj6.png",
+        "caption": "",
+        "width": "full"
+      },
+      {
+        "type": "image",
+        "image": "/assets/uploads/ies-healthcar-portal-05-education-cme-4czuh.png",
+        "caption": "",
+        "width": "full"
+      },
+      {
+        "type": "image",
+        "image": "/assets/uploads/ies-healthcar-portal-06-pay-statements-5t57w.png",
         "caption": "",
         "width": "full"
       }
     ],
-    "link": ""
+    "link": "",
+    "gap": 40,
+    "padX": 40,
+    "padY": 40
   },
   {
     "slug": "mamaearth-filter",
