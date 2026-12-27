@@ -834,11 +834,18 @@
       return wrap;
     }
 
+    // Spacing between blocks + padding around the whole canvas (same values the site uses)
+    function applyLayout() {
+      canvas.style.setProperty("--gap", (+p.gap || 0) + "px");
+      canvas.style.setProperty("--padx", (+p.padX || 0) + "px");
+      canvas.style.setProperty("--pady", (+p.padY || 0) + "px");
+    }
     function drawCanvas() {
       canvas.innerHTML = "";
       canvas.className = "ed-canvas" + (p.bg ? " has-bg" : "");
       canvas.style.setProperty("--cbg", p.bg || "");
       canvas.style.setProperty("--cink", inkFor(p.bg) || "");
+      applyLayout();
       if (!p.modules.length) {
         canvas.appendChild(h("div", { class: "drop", onclick: function () { insertModule("image", 0); } },
           h("p", { style: { margin: "0 0 4px", "font-weight": "600" }, text: "Start building your project" }),
@@ -1078,6 +1085,20 @@
           onclick: function () { p.bg = c; if (c) color.value = c; dirty(); drawCanvas(); } });
       });
 
+      // Slider + number box, like Behance's "Content Spacing"
+      var rangeField = function (label, key, max, hint) {
+        var num, rng;
+        var set = function (v) {
+          v = Math.max(0, Math.min(max, Math.round(+v || 0)));
+          p[key] = v; rng.value = v; num.value = v; dirty(); applyLayout();
+        };
+        rng = h("input", { type: "range", min: 0, max: max, step: 1, value: +p[key] || 0, "aria-label": label, oninput: function () { set(rng.value); } });
+        num = h("input", { type: "number", min: 0, max: max, step: 1, value: +p[key] || 0, "aria-label": label + " in pixels", oninput: function () { set(num.value); } });
+        return h("div", { class: "field" }, h("span", { class: "label" }, label),
+          h("div", { class: "range-row" }, rng, num, h("span", { class: "muted", text: "px" })),
+          hint ? h("span", { class: "hint", text: hint }) : null);
+      };
+
       add(side, [
         h("h2", { text: "Project settings" }),
         h("div", { class: "field" }, h("span", { class: "label" }, "Cover image"), coverBox, coverBtns),
@@ -1096,6 +1117,9 @@
         h("hr", { class: "side-sep" }),
         h("div", { class: "field" }, h("span", { class: "label" }, "Canvas background"),
           h("div", { class: "color-row" }, color, h("div", { class: "swatches" }, sw))),
+        rangeField("Content spacing", "gap", 120, "Space between every image, text and grid block."),
+        rangeField("Padding left & right", "padX", 240, "Space between the content and the canvas edges at the sides."),
+        rangeField("Padding top & bottom", "padY", 240, "Space above the first block and below the last one."),
         h("hr", { class: "side-sep" }),
         h("button", { type: "button", class: "btn btn-danger", onclick: function () {
           confirmBox("Delete this project?", "\"" + p.title + "\" will be removed from your site when you save.", "Delete", true).then(function (ok) {

@@ -431,6 +431,10 @@
     canvas.style.setProperty("--canvas-bg", p.bg || "");
     canvas.classList.toggle("has-bg", !!p.bg);
     if (p.bg) canvas.style.setProperty("--canvas-ink", contrastInk(p.bg));
+    // Spacing between blocks and padding around the canvas, set per project in the admin
+    canvas.style.setProperty("--mod-gap", (+p.gap || 0) + "px");
+    canvas.style.setProperty("--canvas-px", (+p.padX || 0) + "px");
+    canvas.style.setProperty("--canvas-py", (+p.padY || 0) + "px");
 
     chips($("projTools"), p.tools);
     chips($("projTags"), [p.category, p.domain].concat(p.tags || []).filter(Boolean));

@@ -168,6 +168,8 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
   min-height: 240px; position: relative; color: var(--ink);
 }
 .ed-canvas.has-bg { background: var(--cbg); color: var(--cink); }
+.ed-canvas { padding: var(--pady, 0px) var(--padx, 0px); }
+.ed-canvas > .mb ~ .mb { margin-top: var(--gap, 0px); }
 .ed-canvas.dropping { outline: 3px dashed var(--accent); outline-offset: 4px; }
 .mb { position: relative; border: 1px solid transparent; }
 .mb:hover, .mb:focus-within { border-color: var(--accent); }
@@ -347,3 +349,8 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
 .update-bar { position: fixed; left: 50%; top: 12px; transform: translateX(-50%); z-index: 200; display: flex; gap: 14px; align-items: center;
   max-width: calc(100vw - 24px); padding: 10px 12px 10px 18px; border-radius: 12px; background: #FFF4D6; color: #3D2E00; border: 1px solid #F1C969;
   box-shadow: 0 10px 30px rgba(0,0,0,.15); font-size: 14px; font-weight: 600; }
+
+/* Spacing / padding sliders */
+.range-row { display: flex; align-items: center; gap: 10px; }
+.range-row input[type="range"] { flex: 1; min-width: 0; accent-color: var(--accent); }
+.range-row input[type="number"] { width: 68px; text-align: center; }
