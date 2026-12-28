@@ -709,7 +709,7 @@ window.CK_DATA["data/projects.json"] = [
           }
         ],
         "size": "m",
-        "gap": 0
+        "gap": 10
       },
       {
         "type": "text",
