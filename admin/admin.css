@@ -354,3 +354,5 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
 .range-row { display: flex; align-items: center; gap: 10px; }
 .range-row input[type="range"] { flex: 1; min-width: 0; accent-color: var(--accent); }
 .range-row input[type="number"] { width: 68px; text-align: center; }
+
+.range-row.grid-gap { min-width: 260px; font-size: 13px; }

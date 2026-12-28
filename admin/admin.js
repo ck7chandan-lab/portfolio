@@ -960,8 +960,15 @@
       if (m.gap == null) m.gap = 6;
       var sizeSel = h("select", { style: { width: "auto" }, "aria-label": "Row height", onchange: function () { m.size = sizeSel.value; dirty(); window.Justify && (grid.setAttribute("data-size", m.size), Justify.layout(grid)); } },
         [["s", "Compact rows"], ["m", "Standard rows"], ["l", "Large rows"]].map(function (o) { return h("option", { value: o[0], selected: m.size === o[0] }, o[1]); }));
-      var gapSel = h("select", { style: { width: "auto" }, "aria-label": "Spacing between images", onchange: function () { m.gap = +gapSel.value; dirty(); window.Justify && (grid.setAttribute("data-gap", m.gap), Justify.layout(grid)); } },
-        [[0, "No spacing"], [6, "Small spacing"], [12, "Medium spacing"], [20, "Large spacing"]].map(function (o) { return h("option", { value: o[0], selected: +m.gap === o[0] }, o[1]); }));
+      // Spacing between the grid's images: slider + px box (0–60)
+      var setGap = function (v) {
+        m.gap = Math.max(0, Math.min(60, Math.round(+v || 0)));
+        gapRange.value = m.gap; gapNum.value = m.gap; dirty();
+        if (window.Justify) { grid.setAttribute("data-gap", m.gap); Justify.layout(grid); }
+      };
+      var gapRange = h("input", { type: "range", min: 0, max: 60, step: 1, value: +m.gap, "aria-label": "Spacing between images", oninput: function () { setGap(gapRange.value); } });
+      var gapNum = h("input", { type: "number", min: 0, max: 60, step: 1, value: +m.gap, "aria-label": "Spacing between images in pixels", oninput: function () { setGap(gapNum.value); } });
+      var gapSel = h("label", { class: "range-row grid-gap" }, h("span", { class: "muted", text: "Spacing" }), gapRange, gapNum, h("span", { class: "muted", text: "px" }));
       var grid = h("div", { class: "mg jgrid", "data-size": m.size, "data-gap": m.gap });
       (m.images || []).forEach(function (g, k) {
         var item = h("div", { class: "mg-item jg-item", "data-k": k, "data-w": g.w || null, "data-h": g.h || null },
